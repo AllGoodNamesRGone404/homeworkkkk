@@ -1,0 +1,53 @@
+class Cat:
+    def __init__(self, name):
+        self.name = name
+        self.hunger = 50
+        self.energy = 50
+        self.happiness = 50
+
+    def eat(self):
+        print(f"{self.name} is eating.")
+        self.hunger -= 20
+        self.happiness += 5
+
+    def sleep(self):
+        print(f"{self.name} is sleeping.")
+        self.energy += 20
+
+    def play(self):
+        print(f"{self.name} is playing.")
+        self.energy -= 15
+        self.hunger += 10
+        self.happiness += 15
+
+    def status(self):
+        print("\nStatus:")
+        print("Hunger:", self.hunger)
+        print("Energy:", self.energy)
+        print("Happiness:", self.happiness)
+
+
+class Owner:
+    def __init__(self, name, cat):
+        self.name = name
+        self.cat = cat   
+
+    def feed_cat(self):
+        print(f"{self.name} feeds {self.cat.name}")
+        self.cat.eat()
+
+    def play_with_cat(self):
+        print(f"{self.name} plays with {self.cat.name}")
+        self.cat.play()
+
+
+my_cat = Cat("Tom")
+owner = Owner("Alice", my_cat)
+
+for day in range(1, 6):
+    print(f"\nDay {day}")
+
+    owner.feed_cat()
+    owner.play_with_cat()
+    my_cat.sleep()
+    my_cat.status()
